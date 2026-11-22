@@ -23,6 +23,14 @@ void display() {
     glutSwapBuffers();
 }
 
+void buttons(unsigned char key, int x, int y) {
+    if (key =='q') {px -= 5;}
+    if (key =='d') {px += 5;}
+    if (key =='z') {py -= 5;}
+    if (key =='s') {py += 5;}
+    glutPostRedisplay();
+}
+
 void init() {
     glClearColor(0.3,0.3,0.3,0);
     gluOrtho2D(0,1024,512,0);
@@ -36,5 +44,6 @@ int main(int argc, char** argv) {
     glutCreateWindow("Raycaster - Engine");
     init();
     glutDisplayFunc(display);
+    glutKeyboardFunc(buttons); //reference button function in the OpenGL keyboard func
     glutMainLoop();
 }
