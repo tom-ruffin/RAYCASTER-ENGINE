@@ -39,10 +39,10 @@ void drawMap2D() {
             xo = x*mapS; yo = y*mapS;
             glBegin(GL_QUADS); //indicates that we are going to give the 4 vertices of a shape with glVertex2i
             //glVertex2i -> 2 for 2D and i for integer
-            glVertex2i(xo,yo); //top left
-            glVertex2i(xo,yo+mapS); //bottom left
-            glVertex2i(xo+mapS,yo+mapS); //bottom right
-            glVertex2i(xo+mapS,yo); //top right
+            glVertex2i(xo+1,yo+1); //top left
+            glVertex2i(xo+1,yo+mapS-1); //bottom left
+            glVertex2i(xo+mapS-1,yo+mapS-1); //bottom right
+            glVertex2i(xo+mapS-1,yo+1); //top right
             glEnd();
         }
     }
