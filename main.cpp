@@ -6,14 +6,23 @@
 #include <GL/gl.h>
 #include <GL/glu.h>
 #include <GL/glut.h>
+#include <math.h>
+#define pi 3.1415926535
 
-float px, py; //player positons
+float px, py, pdeltax, pdeltay, pangle; //player positons
 
 void drawPlayer() {
     glColor3f(0,1,0);
     glPointSize(8);
     glBegin(GL_POINTS);
     glVertex2i(px,py);
+    glEnd();
+
+    //adds a line to the player to see the direction he is looking in
+    glLineWidth(3);
+    glBegin(GL_LINES);
+    glVertex2i(px,py);
+    glVertex2i(px+pdeltax*5,py+pdeltay*5);
     glEnd();
 }
 
@@ -56,17 +65,17 @@ void display() {
 }
 
 void buttons(unsigned char key, int x, int y) {
-    if (key =='q') {px -= 5;}
-    if (key =='d') {px += 5;}
-    if (key =='z') {py -= 5;}
-    if (key =='s') {py += 5;}
+    if (key =='q') {pangle -= 0.1; if (pangle<0){ pangle+=2*pi; } pdeltax = cos(pangle)*5; pdeltay = sin(pangle)*5;}
+    if (key =='d') {pangle += 0.1; if (pangle>2*pi){ pangle-=2*pi; } pdeltax = cos(pangle)*5; pdeltay = sin(pangle)*5;}
+    if (key =='z') {px += pdeltax;  py += pdeltay;}
+    if (key =='s') {px -= pdeltax;  py -= pdeltay;}
     glutPostRedisplay();
 }
 
 void init() {
     glClearColor(0.3,0.3,0.3,0);
     gluOrtho2D(0,1024,512,0);
-    px = 300; py = 300; // initialize player position
+    px = 300; py = 300;  pdeltax = cos(pangle)*5; pdeltay = sin(pangle)*5;// initialize player position
 }
 
 int main(int argc, char** argv) {
